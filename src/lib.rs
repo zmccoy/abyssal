@@ -19,6 +19,10 @@ fn abyssal_life(_: &Context, _: Vec<ValkeyString>) -> ValkeyResult {
     Ok(forty_two)
 }
 
+fn chronal_static(_: &Context, _: Vec<ValkeyString>) -> ValkeyResult {
+    Ok("".into())
+}
+
 
 ////////////////
 ////////////////
@@ -32,5 +36,15 @@ valkey_module! {
     commands: [
         ["abyssal.add", abyssal_add, "", 0, 0, 0],
         ["abyssal.life", abyssal_life, "", 0, 0, 0],
+    ]
+}
+
+valkey_module! {
+    name: "chronal",
+    version: 1,
+    allocator: (ValkeyAlloc, ValkeyAlloc),
+    data_types: [],
+    commands: [
+        ["chronal.static", chronal_static, "", 0, 0, 0],
     ]
 }
